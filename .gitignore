@@ -1,0 +1,17 @@
+# Neovim
+nvim/.lazy/
+nvim/.cache/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+*.swp
+
+# Secrets
+.env
