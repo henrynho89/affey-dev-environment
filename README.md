@@ -52,7 +52,7 @@ Objectifs :
 # 📁 Architecture
 
 ```text
-affey/
+affey: remplacer avec votre workspace/
 │
 ├── README.md
 ├── .gitignore
@@ -73,6 +73,10 @@ affey/
 │
 └── scripts/
     └── install.ps1
+    └── backup.ps1
+    └── doctor.ps1
+    └── update.ps1
+    └── setup.ps1
 ```
 
 ---
@@ -86,6 +90,12 @@ git clone <repository-url> ~/.config/affey
 ```
 
 ---
+## 🎛️ Affey Manager: Vous pouvez le lancer pour une installation automatique
+
+Commande principale :
+
+```powershell
+.\scripts\setup.ps1
 
 ## 2. Installer les outils
 
@@ -174,7 +184,7 @@ Remplacement moderne de `ls`.
 Commandes :
 
 ```powershell
-ls
+lx
 ```
 
 Vue rapide avec icônes.
@@ -511,12 +521,6 @@ Régulièrement :
 .\scripts\update.ps1
 ```
 
-## 🎛️ Affey Manager
-
-Commande principale :
-
-```powershell
-.\scripts\setup.ps1
 
 Après un changement de configuration :
 

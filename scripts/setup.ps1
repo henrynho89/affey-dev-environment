@@ -8,27 +8,24 @@ $ScriptPath = $PSScriptRoot
 
 function Show-Menu {
 
-
 Clear-Host
 
 Write-Host ""
-Write-Host "╔════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "║    🚀 Affey Environment    ║" -ForegroundColor Cyan
-Write-Host "╠════════════════════════════╣" -ForegroundColor Cyan
-Write-Host "║ 1. Installer               ║"
-Write-Host "║ 2. Mettre à jour           ║"
-Write-Host "║ 3. Sauvegarder             ║"
-Write-Host "║ 4. Diagnostic              ║"
-Write-Host "║ 5. Neovim sync             ║"
-Write-Host "║ 6. Quitter                 ║"
-Write-Host "╚════════════════════════════╝" -ForegroundColor Cyan
+Write-Host "============================" -ForegroundColor Cyan
+Write-Host "      Affey Environment      " -ForegroundColor Cyan
+Write-Host "============================" -ForegroundColor Cyan
+Write-Host "1. Installer"
+Write-Host "2. Mettre a jour"
+Write-Host "3. Sauvegarder"
+Write-Host "4. Diagnostic"
+Write-Host "5. Neovim sync"
+Write-Host "6. Quitter"
+Write-Host "============================" -ForegroundColor Cyan
 Write-Host ""
-
 
 }
 
 function Run-Script {
-
 
 param(
     [string]$Script
@@ -37,21 +34,15 @@ param(
 $File = Join-Path $ScriptPath $Script
 
 if (Test-Path $File) {
-
     & $File
-
 }
 else {
-
     Write-Host "Script introuvable : $File" -ForegroundColor Red
-
 }
-
 
 }
 
 while ($true) {
-
 
 Show-Menu
 
@@ -74,24 +65,21 @@ switch ($choice) {
     "4" {
         Run-Script "doctor.ps1"
     }
-	
-	"5" {
-		nvim --headless "+Lazy! sync" +qa
-	}
+
+    "5" {
+        nvim --headless "+Lazy! sync" +qa
+    }
 
     "6" {
         Write-Host ""
-        Write-Host "👋 Fermeture Affey" -ForegroundColor Green
-        break
+        Write-Host "Fermeture Affey" -ForegroundColor Green
+        exit
     }
 
     default {
-
         Write-Host ""
         Write-Host "Choix invalide" -ForegroundColor Red
-
     }
-
 }
 
 Pause

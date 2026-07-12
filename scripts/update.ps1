@@ -1,15 +1,75 @@
-Write-Host ""
-Write-Host "🔄 Mise à jour Affey" -ForegroundColor Cyan
-Write-Host ""
+# Affey Update
 
-Write-Host "Mise à jour Winget..."
-
-winget upgrade --all
+$ErrorActionPreference = "Stop"
 
 Write-Host ""
-Write-Host "Mise à jour Neovim plugins..."
+Write-Host "Affey Update" -ForegroundColor Cyan
+Write-Host "============"
+Write-Host ""
 
-nvim --headless "+Lazy! sync" +qa
+
+# --------------------------------------------------
+# Packages WinGet gérés par Affey
+# --------------------------------------------------
+
+$packages = @(
+    "Microsoft.PowerShell",
+    "Git.Git",
+    "Neovim.Neovim",
+    "wez.wezterm",
+    "JanDeDobbeleer.OhMyPosh",
+    "eza-community.eza",
+    "ajeetdsouza.zoxide",
+    "junegunn.fzf",
+    "sharkdp.bat",
+    "JesseDuffield.lazygit",
+    "EclipseAdoptium.Temurin.25.JDK"
+)
+
+
+foreach ($pkg in $packages) {
+
+    Write-Host ""
+    Write-Host "Mise a jour : $pkg" -ForegroundColor Yellow
+
+    winget upgrade `
+        --id $pkg `
+        -e `
+        --accept-source-agreements `
+        --accept-package-agreements
+
+}
+
+
+# --------------------------------------------------
+# Chocolatey
+# --------------------------------------------------
+
+if (Get-Command choco -ErrorAction SilentlyContinue) {
+
+    Write-Host ""
+    Write-Host "Mise a jour : Maven" -ForegroundColor Yellow
+
+    choco upgrade maven -y
+
+}
+
+
+# --------------------------------------------------
+# Neovim
+# --------------------------------------------------
+
+# Neovim
+
+if (Get-Command nvim -ErrorAction SilentlyContinue) {
+
+    Write-Host ""
+    Write-Host "Mise a jour des plugins Neovim..." -ForegroundColor Yellow
+
+    nvim --headless "+Lazy! sync" +qa
+
+}
+
 
 Write-Host ""
-Write-Host "✅ Mise à jour terminée" -ForegroundColor Green
+Write-Host "Mise a jour terminee." -ForegroundColor Green
