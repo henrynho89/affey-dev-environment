@@ -17,7 +17,7 @@ config.color_scheme = 'Catppuccin Mocha'
 --config.window_decorations = "RESIZE"
 
 -- Transparence
-config.window_background_opacity = 0.95
+config.window_background_opacity = 0.90
 
 -- Effet Windows 11 (Mica)
 --config.win32_system_backdrop = "Mica"

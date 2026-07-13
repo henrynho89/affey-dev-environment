@@ -42,9 +42,9 @@ $packages = @(
     "ajeetdsouza.zoxide",
     "junegunn.fzf",
     "sharkdp.bat",
+	"BurntSushi.ripgrep.MSVC",
     "JesseDuffield.lazygit",
-    "EclipseAdoptium.Temurin.25.JDK",
-	"BurntSushi.ripgrep"
+    "EclipseAdoptium.Temurin.25.JDK"
 )
 
 
