@@ -43,7 +43,8 @@ $packages = @(
     "junegunn.fzf",
     "sharkdp.bat",
     "JesseDuffield.lazygit",
-    "EclipseAdoptium.Temurin.25.JDK"
+    "EclipseAdoptium.Temurin.25.JDK",
+	"BurntSushi.ripgrep"
 )
 
 
@@ -245,7 +246,8 @@ $tools = @(
     "bat",
     "lazygit",
     "java",
-    "mvn"
+    "mvn",
+	"rg"
 )
 
 

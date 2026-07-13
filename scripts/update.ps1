@@ -23,7 +23,8 @@ $packages = @(
     "junegunn.fzf",
     "sharkdp.bat",
     "JesseDuffield.lazygit",
-    "EclipseAdoptium.Temurin.25.JDK"
+    "EclipseAdoptium.Temurin.25.JDK",
+	"BurntSushi.ripgrep"
 )
 
 

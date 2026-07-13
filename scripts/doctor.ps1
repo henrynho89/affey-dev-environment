@@ -20,7 +20,8 @@ $commands = @(
     "bat",
     "lazygit",
     "java",
-    "mvn"
+    "mvn",
+	"rg"
 )
 
 
@@ -80,6 +81,7 @@ Show-Version "bat" @("--version")
 Show-Version "lazygit" @("--version")
 Show-Version "java" @("--version")
 Show-Version "mvn" @("--version")
+Show-Version "rg" @("--version")
 
 
 Write-Host ""

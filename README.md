@@ -6,10 +6,12 @@ Environnement de développement Windows moderne basé sur :
 - ⚡ PowerShell 7
 - 🎨 Oh My Posh + thème Affey
 - 🔤 JetBrainsMono Nerd Font
-- 📂 eza
-- 🚀 zoxide
+- 📂 eza (ls)
+- 📁 fd (find)
+- 🚀 zoxide (cd)
 - 🔎 fzf
-- 📄 bat
+- 🔍 ripgrep (rg)
+- 📄 bat (cat)
 - 🌱 Git
 - 📝 Neovim + LazyVim
 - ☕ Java 25 LTS + Maven
@@ -51,7 +53,6 @@ Objectifs :
 
 # 📁 Architecture
 
-```text
 affey: remplacer avec votre workspace/
 │
 ├── README.md
@@ -77,7 +78,6 @@ affey: remplacer avec votre workspace/
     └── doctor.ps1
     └── update.ps1
     └── setup.ps1
-```
 
 ---
 
@@ -208,6 +208,15 @@ lt
 Arborescence.
 
 ---
+# 🔍 ripgrep (rg)
+
+Recherche de texte ultra-rapide dans les fichiers.
+
+Exemples :
+
+```powershell
+rg "TODO"
+---
 
 # 📝 Neovim
 
@@ -327,6 +336,7 @@ La configuration grandit avec les besoins.
 * [x] Thème Affey
 * [x] PowerShell
 * [x] eza
+* [x] ripgrep (rg)
 * [x] Neovim
 * [x] LazyVim
 * [x] Java LSP initial
