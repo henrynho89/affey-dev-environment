@@ -16,7 +16,6 @@ Environnement de développement Windows moderne basé sur :
 - 📝 Neovim + LazyVim
 - ☕ Java 25 LTS + Maven
 
-
 > Configuration personnelle de développement : terminal moderne, shell personnalisé, Neovim IDE-like et environnement Java complet.
 
 ---
@@ -25,15 +24,19 @@ Environnement de développement Windows moderne basé sur :
 
 * [Présentation](#-présentation)
 * [Architecture](#-architecture)
-* [Installation](#-installation)
-* [Terminal](#-terminal)
+* [Installation](#-installation-rapide)
+* [Terminal](#-terminal--wezterm)
 * [PowerShell](#-powershell)
 * [Oh My Posh](#-oh-my-posh)
+* [eza](#-eza)
+* [ripgrep (rg)](#-ripgrep-rg)
 * [Neovim](#-neovim)
-* [Java](#-java)
-* [Outils développeur](#-outils-développeur)
+* [Java](#-java-development)
+* [Outils complémentaires](#-outils-complémentaires)
 * [Philosophie](#-philosophie)
 * [Roadmap](#-roadmap)
+* [Scripts Affey](#-scripts-affey)
+* [Workflow recommandé](#-workflow-recommandé)
 
 ---
 
@@ -53,7 +56,8 @@ Objectifs :
 
 # 📁 Architecture
 
-affey: remplacer avec votre workspace/
+```text
+affey-dev-environment/   # remplacer avec votre workspace
 │
 ├── README.md
 ├── .gitignore
@@ -73,11 +77,12 @@ affey: remplacer avec votre workspace/
 │   └── lazy-lock.json
 │
 └── scripts/
-    └── install.ps1
-    └── backup.ps1
-    └── doctor.ps1
-    └── update.ps1
+    ├── install.ps1
+    ├── backup.ps1
+    ├── doctor.ps1
+    ├── update.ps1
     └── setup.ps1
+```
 
 ---
 
@@ -89,13 +94,13 @@ affey: remplacer avec votre workspace/
 git clone <repository-url> ~/.config/affey
 ```
 
----
-## 🎛️ Affey Manager: Vous pouvez le lancer pour une installation automatique
+## 🎛️ Affey Manager : installation automatique
 
-Commande principale :
+Vous pouvez lancer le script principal pour une installation automatique :
 
 ```powershell
 .\scripts\setup.ps1
+```
 
 ## 2. Installer les outils
 
@@ -208,6 +213,7 @@ lt
 Arborescence.
 
 ---
+
 # 🔍 ripgrep (rg)
 
 Recherche de texte ultra-rapide dans les fichiers.
@@ -216,25 +222,27 @@ Exemples :
 
 ```powershell
 rg "TODO"
+```
+
 ---
 
 # 📝 Neovim
 
 Version actuelle :
 
-```
+```text
 NVIM v0.12.3
 ```
 
 Distribution :
 
-```
+```text
 LazyVim
 ```
 
 Gestion :
 
-```
+```text
 lazy.nvim
 ```
 
@@ -259,7 +267,7 @@ Environnement :
 
 Support LazyVim :
 
-```
+```text
 lang.java
 ```
 
@@ -284,8 +292,6 @@ Gestion de versions :
 git
 ```
 
----
-
 ## LazyGit
 
 Interface Git terminal :
@@ -293,8 +299,6 @@ Interface Git terminal :
 ```powershell
 lazygit
 ```
-
----
 
 ## Recherche
 
@@ -320,7 +324,7 @@ Chaque outil doit être maîtrisé.
 
 Une nouvelle machine doit pouvoir retrouver le même environnement.
 
-## Evolution
+## Évolution
 
 La configuration grandit avec les besoins.
 
@@ -340,8 +344,6 @@ La configuration grandit avec les besoins.
 * [x] Neovim
 * [x] LazyVim
 * [x] Java LSP initial
-
----
 
 ## 🚀 Prochaines étapes
 
@@ -367,6 +369,8 @@ Construit avec :
 
 Un environnement développeur moderne, contrôlé et évolutif.
 
+---
+
 # 🛠️ Scripts Affey
 
 Le dossier `scripts/` contient les outils permettant d'installer, maintenir et diagnostiquer l'environnement Affey.
@@ -388,7 +392,7 @@ scripts/
 
 Script :
 
-```powershell
+```text
 scripts/install.ps1
 ```
 
@@ -419,7 +423,7 @@ Exécution :
 
 Script :
 
-```powershell
+```text
 scripts/update.ps1
 ```
 
@@ -441,7 +445,7 @@ Exécution :
 
 Script :
 
-```powershell
+```text
 scripts/backup.ps1
 ```
 
@@ -475,7 +479,7 @@ Exécution :
 
 Script :
 
-```powershell
+```text
 scripts/doctor.ps1
 ```
 
@@ -531,7 +535,6 @@ Régulièrement :
 .\scripts\update.ps1
 ```
 
-
 Après un changement de configuration :
 
 ```powershell
@@ -542,4 +545,3 @@ git commit -m "update affey environment"
 ---
 
 Ces scripts permettent à Affey Dev Environment d'être facilement restaurable, maintenable et portable sur une nouvelle machine.
-

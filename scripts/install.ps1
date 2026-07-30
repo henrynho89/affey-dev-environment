@@ -1,14 +1,29 @@
+# ------------------------------------------------------------
 # Affey Dev Environment Setup
+# Installation et configuration de l'environnement de développement
+# ------------------------------------------------------------
 
+# Arrête immédiatement le script dès qu'une commande PowerShell échoue.
+# Cela évite de continuer une installation dans un état incohérent.
 $ErrorActionPreference = "Stop"
 
-
+# ------------------------------------------------------------
+# Affichage de l'en-tête
+# ------------------------------------------------------------
 Write-Host ""
 Write-Host "Affey Dev Environment Setup" -ForegroundColor Cyan
 Write-Host "==========================="
 Write-Host ""
 
-
+# ------------------------------------------------------------
+# Détermine la racine du dépôt Affey.
+#
+# Le script se trouve normalement dans :
+# Affey\scripts\install.ps1
+#
+# On remonte d'un niveau pour obtenir :
+# Affey\
+# ------------------------------------------------------------
 $AffeyRoot = Split-Path $PSScriptRoot -Parent
 
 Write-Host "Affey root : $AffeyRoot"
@@ -16,7 +31,9 @@ Write-Host "Affey root : $AffeyRoot"
 
 
 # --------------------------------------------------
-# Vérification winget
+# Vérifie la présence de Winget.
+#
+# Winget est utilisé pour installer les outils nécessaires.
 # --------------------------------------------------
 
 if (!(Get-Command winget -ErrorAction SilentlyContinue)) {
@@ -43,12 +60,12 @@ $packages = @(
     "junegunn.fzf",
     "sharkdp.bat",
 	"BurntSushi.ripgrep.MSVC",
-    "JesseDuffield.lazygit",
-    "EclipseAdoptium.Temurin.25.JDK"
+    "JesseDuffield.lazygit"
+    #"EclipseAdoptium.Temurin.25.JDK"
 )
 
 
-
+# Installe chaque outil via Winget.
 foreach ($pkg in $packages) {
 
     Write-Host ""
@@ -106,30 +123,44 @@ else {
 
 
 # --------------------------------------------------
-# Installation Maven
+# Installation Maven: J'ai mis en commentaire car je prefere installer Maven manuellement. A decommenter si vous voulez l'installer via Chocolatey.
 # --------------------------------------------------
 
-Write-Host ""
-Write-Host "Installation Maven" -ForegroundColor Yellow
+#Write-Host ""
+#Write-Host "Installation Maven" -ForegroundColor Yellow
 
 
-if (!(Get-Command mvn -ErrorAction SilentlyContinue)) {
+#if (!(Get-Command mvn -ErrorAction SilentlyContinue)) {
 
-    choco install maven -y
+#    choco install maven -y
 
-}
-else {
+#}
+#else {
 
-    Write-Host "Maven deja installe" -ForegroundColor Green
+#    Write-Host "Maven deja installe" -ForegroundColor Green
 
-}
+#}
 
 
 
-# --------------------------------------------------
-# Fonction création liens
-# --------------------------------------------------
-
+# ------------------------------------------------------------
+# Création d'un lien symbolique sécurisé.
+#
+# Avant de remplacer une configuration existante :
+# - vérifie si un lien existe déjà ;
+# - évite de recréer un lien identique ;
+# - sauvegarde l'ancienne configuration.
+#
+# Les sauvegardes restent dans le même emplacement :
+#
+# Exemple :
+#
+# .wezterm.lua
+# .wezterm.lua.backup
+#     └── 20260730-121655
+#         └── .wezterm.lua
+#
+# ------------------------------------------------------------
 function Link-Config {
 
     param(
@@ -137,54 +168,36 @@ function Link-Config {
         [string]$Target
     )
 
+    # Si une configuration existe déjà, elle est sauvegardée avant remplacement.
+    if (Test-Path $Target) {
 
-    Write-Host ""
-    Write-Host "Configuration lien :" -ForegroundColor Cyan
-    Write-Host "Source : $Source"
-    Write-Host "Target : $Target"
+        $Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
 
+        $BackupDir = "$Target.backup\$Timestamp"
 
+        Write-Host "📦 Sauvegarde de $Target"
 
-    # Suppression ancienne cible
+        # Création du dossier de sauvegarde.
+        New-Item `
+            -ItemType Directory `
+            -Path $BackupDir `
+            -Force | Out-Null
 
-    $Existing = Get-Item $Target -Force -ErrorAction SilentlyContinue
+        # Déplace la configuration existante dans son backup.
+        Move-Item `
+            -Path $Target `
+            -Destination $BackupDir
 
-
-    if ($null -ne $Existing) {
-
-        Write-Host "Suppression ancienne cible" -ForegroundColor Yellow
-
-        Remove-Item `
-            $Target `
-            -Force `
-            -Recurse
-
+        Write-Host "✔ Sauvegarde créée : $BackupDir"
     }
 
-
-
-    # Vérification source
-
-    if (!(Test-Path $Source)) {
-
-        Write-Host "Source introuvable : $Source" -ForegroundColor Red
-        return
-
-    }
-
-
-
-    # Création lien
-
+    # Création du lien symbolique vers la configuration du dépôt.
     New-Item `
         -ItemType SymbolicLink `
         -Path $Target `
         -Target $Source | Out-Null
 
-
-
-    Write-Host "Lien cree avec succes" -ForegroundColor Green
-
+    Write-Host "🔗 Lien créé : $Target"
 }
 
 

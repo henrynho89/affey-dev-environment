@@ -35,26 +35,45 @@ config.animation_fps = 120
 config.default_prog = { "pwsh.exe" }
 
 -- Raccourcis personnalisés
+config.disable_default_key_bindings = true
+
 config.keys = {
-  -- Coller
+  -- Copier / Coller
+  {
+    key = "c",
+    mods = "CTRL|SHIFT",
+    action = wezterm.action.CopyTo("Clipboard"),
+  },
   {
     key = "v",
-    mods = "CTRL",
+    mods = "CTRL|SHIFT",
     action = wezterm.action.PasteFrom("Clipboard"),
   },
-  -- Recharge la config sans redémarrer
+
+  -- Recharger la config
   {
     key = "R",
     mods = "CTRL|SHIFT",
     action = wezterm.action.ReloadConfiguration,
   },
+
   -- Nouvel onglet
   {
     key = "T",
     mods = "CTRL|SHIFT",
     action = wezterm.action.SpawnTab("CurrentPaneDomain"),
   },
-  -- Split horizontal
+
+  -- Fermer le panneau courant
+  {
+    key = "W",
+    mods = "CTRL|SHIFT",
+    action = wezterm.action.CloseCurrentPane {
+      confirm = true,
+    },
+  },
+
+  -- Split horizontal (gauche/droite)
   {
     key = "D",
     mods = "CTRL|SHIFT",
@@ -62,13 +81,70 @@ config.keys = {
       domain = "CurrentPaneDomain",
     },
   },
-  -- Split vertical
+
+  -- Split vertical (haut/bas)
   {
     key = "D",
     mods = "CTRL|SHIFT|ALT",
     action = wezterm.action.SplitVertical {
       domain = "CurrentPaneDomain",
     },
+  },
+
+  -- Navigation entre panneaux
+  {
+    key = "h",
+    mods = "ALT",
+    action = wezterm.action.ActivatePaneDirection("Left"),
+  },
+  {
+    key = "j",
+    mods = "ALT",
+    action = wezterm.action.ActivatePaneDirection("Down"),
+  },
+  {
+    key = "k",
+    mods = "ALT",
+    action = wezterm.action.ActivatePaneDirection("Up"),
+  },
+  {
+    key = "l",
+    mods = "ALT",
+    action = wezterm.action.ActivatePaneDirection("Right"),
+  },
+
+  -- Redimensionnement des panneaux
+  {
+    key = "LeftArrow",
+    mods = "CTRL|ALT",
+    action = wezterm.action.AdjustPaneSize { "Left", 5 },
+  },
+  {
+    key = "RightArrow",
+    mods = "CTRL|ALT",
+    action = wezterm.action.AdjustPaneSize { "Right", 5 },
+  },
+  {
+    key = "UpArrow",
+    mods = "CTRL|ALT",
+    action = wezterm.action.AdjustPaneSize { "Up", 5 },
+  },
+  {
+    key = "DownArrow",
+    mods = "CTRL|ALT",
+    action = wezterm.action.AdjustPaneSize { "Down", 5 },
+  },
+
+  -- Onglet précédent/suivant
+  {
+    key = "LeftArrow",
+    mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivateTabRelative(-1),
+  },
+  {
+    key = "RightArrow",
+    mods = "CTRL|SHIFT",
+    action = wezterm.action.ActivateTabRelative(1),
   },
 }
 
