@@ -1,4 +1,4 @@
-# 🚀 Affey Dev Environment
+# 🚀 Environnement DEV AFFEY
 
 Environnement de développement Windows moderne basé sur :
 
